@@ -1,6 +1,6 @@
 # Bug report
 
-Observed on 26 and 28 December 2026 on the live site. Severity is the tester's proposal. Every defect except MYK-08 and MYK-09 has an automated test marked `known_defect`.
+Observed on 26 and 28 December 2026 on the live site. Severity is the tester's proposal. Every defect except MYK-08, MYK-09, MYK-11 and MYK-12 has an automated test marked `known_defect`.
 
 | ID | Defect | Severity |
 |---|---|---|
@@ -14,6 +14,8 @@ Observed on 26 and 28 December 2026 on the live site. Severity is the tester's p
 | MYK-08 | An active course is missing from the family dashboard | Medium |
 | MYK-09 | A certificate can be issued before the course starts | High |
 | MYK-10 | Lead page title contains a broken character | Low |
+| MYK-11 | Daycare check-in is accepted outside opening hours | Medium |
+| MYK-12 | Admin menu shows wrong plural names | Low |
 
 ## MYK-01: Courses for parents are suggested to a 4-year-old
 
@@ -38,7 +40,7 @@ The value `abcxyz` passes browser validation. The form was not submitted.
 
 `/`, `/login/`, `/signup/` and `/trial/` have the same `<title>`, which makes tabs, bookmarks and search results hard to tell apart.
 
-MYK-06 to MYK-10 were found with dedicated test accounts and test children.
+MYK-06 to MYK-12 were found with dedicated test accounts and test children.
 
 ## MYK-06: Order page shows "Sandbox checkout" to parents
 
@@ -74,7 +76,20 @@ MYK-06 to MYK-10 were found with dedicated test accounts and test children.
 **Expected:** "Trial enquiry · name". **Actual:** "Trial enquiry Â· name".
 **Likely cause:** the separator was saved or read with the wrong text encoding.
 
+## MYK-11: Daycare check-in is accepted outside opening hours
+
+1. Sign in as daycare staff and open the family record of the test child.
+2. Compare the attendance history with the opening hours of the daycare, 8 a.m. to 2 p.m.
+
+**Expected:** a check-in outside opening hours is rejected. **Actual:** check-ins at 2:02 a.m. and 9:04 p.m. are recorded.
+Found in existing records of the test child. No new check-in was made to reproduce it.
+
+## MYK-12: Admin menu shows wrong plural names
+
+1. Sign in to `/admin/`.
+
+**Expected:** "Children" and "Batches". **Actual:** "Childs" and "Batchs".
+
 ## Open questions
 
 - The page "Support queue (staff)" opens for the teacher, daycare staff and support accounts. The requirement should say which roles may see it. Its content was not read.
-- The attendance history of the test child contains check-ins at 2:02 a.m. and 9:04 p.m., while the daycare is open from 8 a.m. to 2 p.m. The requirement should say whether check-in is allowed outside opening hours.
