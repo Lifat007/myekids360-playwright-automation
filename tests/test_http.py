@@ -2,6 +2,8 @@ import re
 
 import pytest
 
+from utils.config import BASE_URL
+
 PUBLIC_PAGES = [
     "/",
     "/courses/",
@@ -22,7 +24,9 @@ PUBLIC_PAGES = [
 ]
 PROTECTED_PAGES = [
     "/family-hub/", "/family/", "/portfolio/", "/schedule/", "/pathways/", "/teacher/",
-    "/centre/", "/support/", "/privacy-centre/", "/safety/report/", "/admin/",
+    "/centre/", "/support/", "/privacy-centre/", "/safety/report/", "/admin/", "/student/",
+    "/control/", "/identity/roles/", "/studio/support/", "/studio/incidents/", "/studio/kpi/",
+    "/centre/apply/", "/open-credit/parent-track/",
 ]  # fmt: skip
 
 
@@ -57,6 +61,51 @@ def test_security_headers(api):
     assert headers["x-content-type-options"] == "nosniff"
     assert headers["x-frame-options"] == "DENY"
     assert "max-age" in headers["strict-transport-security"]
+
+
+@pytest.mark.api
+@pytest.mark.regression
+def test_inline_scripts_are_blocked(api):
+    policy = api.get("/").headers["content-security-policy"]
+    scripts = re.search(r"script-src ([^;]*)", policy) or re.search(r"default-src ([^;]*)", policy)
+    assert "'unsafe-inline'" not in scripts.group(1)
+
+
+@pytest.mark.api
+@pytest.mark.regression
+@pytest.mark.skipif(not BASE_URL.startswith("https://"), reason="needs an HTTPS environment")
+def test_http_redirects_to_https(api):
+    response = api.get(BASE_URL.replace("https://", "http://") + "/", max_redirects=0)
+    assert response.status in (301, 302, 307, 308)
+    assert response.headers["location"].startswith("https://")
+
+
+@pytest.mark.api
+@pytest.mark.regression
+def test_form_without_csrf_token_is_rejected(api):
+    assert api.post("/login/", form={"username": "", "password": ""}).status == 403
+
+
+@pytest.mark.api
+@pytest.mark.smoke
+def test_health_check(api):
+    assert api.get("/health/").json() == {"status": "ok"}
+
+
+@pytest.mark.api
+@pytest.mark.regression
+def test_every_course_has_a_syllabus(api):
+    paths = set(re.findall(r"/courses/[\w-]+/", api.get("/sitemap.xml").text()))
+    assert paths, "no courses in the sitemap"
+    status = {path: api.get(f"{path}syllabus/").status for path in sorted(paths)}
+    assert {path: code for path, code in status.items() if code != 200} == {}
+
+
+@pytest.mark.api
+@pytest.mark.regression
+@pytest.mark.parametrize("path", ["/courses/qa-unknown-course/", "/certificates/QA0000000000/"])
+def test_unknown_course_or_certificate_returns_404(api, path):
+    assert api.get(path).status == 404
 
 
 @pytest.mark.api

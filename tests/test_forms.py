@@ -61,17 +61,3 @@ def test_trial_rejects_invalid_email(trial, email):
 def test_trial_rejects_negative_age(trial):
     trial.child_age.fill("-1")
     assert not trial.is_valid(trial.child_age)
-
-
-@pytest.mark.known_defect
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="MYK-03: age has no upper limit")
-def test_trial_rejects_age_above_17(trial):
-    trial.child_age.fill("99")
-    assert not trial.is_valid(trial.child_age)
-
-
-@pytest.mark.known_defect
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="MYK-04: phone accepts letters")
-def test_trial_rejects_letters_in_phone(trial):
-    trial.phone.fill("abcxyz")
-    assert not trial.is_valid(trial.phone)

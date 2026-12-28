@@ -126,6 +126,52 @@ def test_creation_needs_a_title(student):
     assert not form.is_valid(form.title)
 
 
+def test_every_dashboard_link_opens(student):
+    student.open()
+    links = student.main.locator("a[href^='/']")
+    paths = set(links.evaluate_all("all => all.map(a => a.getAttribute('href').split('#')[0])"))
+    assert paths
+    status = {path: student.get(path).status for path in sorted(paths)}
+    assert {path: code for path, code in status.items() if code >= 400} == {}
+
+
+def test_child_sees_all_six_choices(student):
+    student.open(f"/privacy-centre/child/{TEST_CHILD_ID}/")
+    for purpose in (
+        "Learning participation",
+        "Optional activities",
+        "Photo and video capture",
+        "Public sharing",
+        "Optional data use",
+        "Optional research",
+    ):
+        expect(student.main.get_by_text(purpose, exact=True).first).to_be_visible()
+
+
+def test_calendar_file(student):
+    response = student.get("/schedule/calendar.ics")
+    assert response.status == 200
+    assert response.text().startswith("BEGIN:VCALENDAR")
+
+
+def test_certificate_downloads_as_pdf(student):
+    student.open(f"/open-credit/learner/{TEST_CHILD_ID}/")
+    student.main.get_by_role("link", name="Certificate ↗").first.click()
+    expect(student.page).to_have_url(re.compile(r"/certificates/\w+/$"))
+    link = student.main.get_by_role("link", name="Download PDF").get_attribute("href")
+    response = student.get(link)
+    assert response.headers["content-type"] == "application/pdf"
+    assert re.search(r"MyeKids360-.+\.pdf", response.headers["content-disposition"])
+    assert response.body().startswith(b"%PDF")
+
+
+@pytest.mark.parametrize("name", ["Download my family records", "Request correction or deletion"])
+def test_guardian_actions_are_closed_to_the_child(student, name):
+    student.open("/family/profile/")
+    link = student.main.get_by_role("link", name=name).first.get_attribute("href")
+    assert student.get(link).status in (403, 404)
+
+
 @pytest.mark.known_defect
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="MYK-08: active course is missing")
 def test_dashboard_shows_every_active_course(student):

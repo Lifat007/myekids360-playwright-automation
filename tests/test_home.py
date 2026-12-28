@@ -85,6 +85,36 @@ def test_switch_to_bangla_and_back(home):
 
 
 @pytest.mark.regression
+def test_language_choice_is_remembered(home):
+    home.switch_language()
+    expect(home.html).to_have_attribute("lang", "bn")
+    home.open("/courses/")
+    expect(home.html).to_have_attribute("lang", "bn")
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("width", [360, 390])
+@pytest.mark.parametrize("path", ["/", "/courses/", "/login/", "/signup/", "/trial/"])
+def test_no_horizontal_scroll_on_a_phone(home, path, width):
+    home.page.set_viewport_size({"width": width, "height": 800})
+    home.open(path)
+    content = home.page.evaluate("document.documentElement.scrollWidth")
+    assert content <= width
+
+
+@pytest.mark.accessibility
+@pytest.mark.parametrize("path", ["/login/", "/signup/", "/trial/", "/contact/request/"])
+def test_every_form_field_has_a_label(home, path):
+    home.open(path)
+    fields = home.page.locator("main").locator("input:visible, select:visible, textarea:visible")
+    expect(fields.first).to_be_visible()
+    unlabelled = fields.evaluate_all(
+        "all => all.filter(el => !el.labels.length && !el.ariaLabel).map(el => el.name)"
+    )
+    assert unlabelled == []
+
+
+@pytest.mark.regression
 def test_mobile_menu_opens_and_closes(home):
     home.page.set_viewport_size({"width": 390, "height": 844})
     expect(home.menu_toggle).to_have_attribute("aria-expanded", "false")
