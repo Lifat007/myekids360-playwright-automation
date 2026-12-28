@@ -4,7 +4,7 @@
 
 UI and HTTP tests for [myekids360.com](https://www.myekids360.com/), written in **Python** with **Playwright** and **pytest**.
 
-78 test cases, 5 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
+101 test cases, 7 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
 
 ## What is tested
 
@@ -13,6 +13,7 @@ UI and HTTP tests for [myekids360.com](https://www.myekids360.com/), written in 
 - Site guide, robot challenge and feature filter
 - Login and trial form validation
 - Protected pages, security headers and broken links
+- Family area with a real test account: pages, menu, permissions, logout
 
 ## Design
 
@@ -50,6 +51,12 @@ pytest -m smoke                 # critical checks only
 pytest -m known_defect          # open defects only
 pytest --headed --slowmo 500    # watch the browser
 pytest --browser firefox        # after: playwright install firefox
+```
+
+The family area tests are read-only and use a real test account. They run only when `MYEKIDS_USER` and `MYEKIDS_PASSWORD` are set:
+
+```bash
+pytest -m live --tracing=off --screenshot=off
 ```
 
 The HTML report is saved in `reports/`. Open a failure trace with `playwright show-trace test-results/<test>/trace.zip`.

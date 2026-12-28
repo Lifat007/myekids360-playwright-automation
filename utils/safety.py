@@ -18,3 +18,16 @@ def block_real_submissions(context: BrowserContext) -> None:
             route.fallback()
 
     context.route(WRITE_ENDPOINTS, handler)
+
+
+def allow_only_sign_in(context: BrowserContext) -> None:
+    """Stricter guard for a real account: only login and logout may send data."""
+
+    def handler(route: Route) -> None:
+        request = route.request
+        if request.method in ("GET", "HEAD") or re.search(r"/(login|logout)/", request.url):
+            route.fallback()
+        else:
+            route.abort("blockedbyclient")
+
+    context.route("**/*", handler)
