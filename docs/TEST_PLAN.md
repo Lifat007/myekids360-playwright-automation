@@ -2,7 +2,7 @@
 
 ## Scope
 
-Public pages and forms that can be tested without an account.
+Public pages and forms, and a read-only check of the family area.
 
 | Area | Technique | File |
 |---|---|---|
@@ -10,10 +10,11 @@ Public pages and forms that can be tested without an account.
 | Courses | Filter combinations, boundary values (3/4, 6/7, 17/18) | `tests/test_courses.py` |
 | Login and trial form | Required fields, invalid input | `tests/test_forms.py` |
 | HTTP | Status codes, login redirects, headers, links | `tests/test_http.py` |
+| Family area | Page access, menu, permissions, form validation, logout | `tests/test_family_account.py` |
 
 ## Out of scope
 
-- Areas behind login (family hub, portfolio, schedule): these need a test account.
+- Child, teacher and staff accounts, and saving data in the family area.
 - Payments, real enrollment and email delivery.
 - Load and penetration testing.
 
@@ -21,3 +22,4 @@ Public pages and forms that can be tested without an account.
 
 - Forms are checked in the browser only. They are never submitted, so server-side validation is not covered.
 - Course names and texts come from the live site and can change.
+- Family area tests need a real test account, because the site renders its pages on the server. They run only when the login is configured.

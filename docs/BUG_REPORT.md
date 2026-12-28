@@ -1,6 +1,6 @@
 # Bug report
 
-Observed on 26 December 2026 on the live site. Severity is the tester's proposal. Every defect has an automated test marked `known_defect`.
+Observed on 26 and 28 December 2026 on the live site. Severity is the tester's proposal. Every defect except MYK-08 has an automated test marked `known_defect`.
 
 | ID | Defect | Severity |
 |---|---|---|
@@ -9,6 +9,9 @@ Observed on 26 December 2026 on the live site. Severity is the tester's proposal
 | MYK-03 | Trial form accepts a child age of 99 | Low |
 | MYK-04 | Trial form accepts letters as a phone number | Low |
 | MYK-05 | Home, login, sign-up and trial pages share one title | Low |
+| MYK-06 | Order page shows "Sandbox checkout" to parents | Medium |
+| MYK-07 | "Learning now" counts courses that are not paid for | Low |
+| MYK-08 | An active course is missing from the family dashboard | Medium |
 
 ## MYK-01: Courses for parents are suggested to a 4-year-old
 
@@ -32,3 +35,25 @@ The value `abcxyz` passes browser validation. The form was not submitted.
 ## MYK-05: Pages share one title
 
 `/`, `/login/`, `/signup/` and `/trial/` have the same `<title>`, which makes tabs, bookmarks and search results hard to tell apart.
+
+MYK-06 to MYK-08 were found with a dedicated test account and test children.
+
+## MYK-06: Order page shows "Sandbox checkout" to parents
+
+1. Sign in as a parent with an unpaid course.
+2. Open the order through "Pending payment".
+
+**Expected:** wording for customers. **Actual:** the payment panel is titled "Sandbox checkout", a developer term, on the live site.
+
+## MYK-07: "Learning now" counts courses that are not paid for
+
+1. Sign in as a parent with one paid and two unpaid courses.
+
+**Expected:** "Learning now" shows 1, because unpaid courses cannot be opened (403). **Actual:** it shows 3.
+
+## MYK-08: An active course is missing from the family dashboard
+
+1. Open the child's page in the Family hub. It lists "Coding for Kids · Level 1" as active, 8% completed.
+2. Open the family dashboard.
+
+**Expected:** the same active courses. **Actual:** the dashboard does not list this course.
