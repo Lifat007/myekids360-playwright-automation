@@ -46,5 +46,5 @@ jobs:
             test-results/
       # Runs after the upload, so nothing from a real account is published.
       - name: Run real account tests
-        if: env.MYEKIDS_USER != ''
+        if: ${{ !cancelled() && env.MYEKIDS_USER != '' }}
         run: pytest -m live --tracing=off --screenshot=off
