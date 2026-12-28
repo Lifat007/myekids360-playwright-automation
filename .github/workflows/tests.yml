@@ -20,6 +20,10 @@ jobs:
       MYEKIDS_PASSWORD: ${{ secrets.MYEKIDS_PASSWORD }}
       MYEKIDS_TEACHER_USER: ${{ secrets.MYEKIDS_TEACHER_USER }}
       MYEKIDS_TEACHER_PASSWORD: ${{ secrets.MYEKIDS_TEACHER_PASSWORD }}
+      MYEKIDS_STAFF_USER: ${{ secrets.MYEKIDS_STAFF_USER }}
+      MYEKIDS_STAFF_PASSWORD: ${{ secrets.MYEKIDS_STAFF_PASSWORD }}
+      MYEKIDS_SUPPORT_USER: ${{ secrets.MYEKIDS_SUPPORT_USER }}
+      MYEKIDS_SUPPORT_PASSWORD: ${{ secrets.MYEKIDS_SUPPORT_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
