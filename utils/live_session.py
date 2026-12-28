@@ -8,6 +8,9 @@ from pages.login_page import LoginPage
 from utils.config import BASE_URL, DEFAULT_TIMEOUT_MS
 from utils.safety import allow_only_sign_in
 
+# One sign-in per account and run: the site allows only 12 attempts in 5 minutes (ACC-03).
+_states: dict[str, dict] = {}
+
 
 def new_page(browser: Browser, state: dict | None = None) -> Page:
     """Open a page that can read everything but can only send login and logout forms."""
@@ -30,8 +33,9 @@ def sign_in(page: Page, user: str, password: str, home: str) -> None:
 
 def saved_session(browser: Browser, user: str, password: str, home: str) -> dict:
     """Sign in once and return the session, so later pages need no new login."""
-    page = new_page(browser)
-    sign_in(page, user, password, home)
-    state = page.context.storage_state()
-    page.context.close()
-    return state
+    if user not in _states:
+        page = new_page(browser)
+        sign_in(page, user, password, home)
+        _states[user] = page.context.storage_state()
+        page.context.close()
+    return _states[user]

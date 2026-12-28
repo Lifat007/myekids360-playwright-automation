@@ -24,6 +24,8 @@ jobs:
       MYEKIDS_STAFF_PASSWORD: ${{ secrets.MYEKIDS_STAFF_PASSWORD }}
       MYEKIDS_SUPPORT_USER: ${{ secrets.MYEKIDS_SUPPORT_USER }}
       MYEKIDS_SUPPORT_PASSWORD: ${{ secrets.MYEKIDS_SUPPORT_PASSWORD }}
+      MYEKIDS_CHILD_USER: ${{ secrets.MYEKIDS_CHILD_USER }}
+      MYEKIDS_CHILD_PASSWORD: ${{ secrets.MYEKIDS_CHILD_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,5 +46,5 @@ jobs:
             test-results/
       # Runs after the upload, so nothing from a real account is published.
       - name: Run real account tests
-        if: env.MYEKIDS_USER != ''
+        if: ${{ !cancelled() && env.MYEKIDS_USER != '' }}
         run: pytest -m live --tracing=off --screenshot=off

@@ -4,16 +4,17 @@
 
 UI and HTTP tests for [myekids360.com](https://www.myekids360.com/), written in **Python** with **Playwright** and **pytest**.
 
-134 test cases, 8 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
+221 test cases, 9 of which document an open defect. See the [test plan](docs/TEST_PLAN.md), the [requirements coverage](docs/TRACEABILITY.md) and the [bug report](docs/BUG_REPORT.md).
 
 ## What is tested
 
 - Navigation, English/Bangla switch and mobile menu
 - Age selector and course filters, with boundary values
 - Site guide, robot challenge and feature filter
-- Login and trial form validation
-- Protected pages, security headers and broken links
+- Login and trial form validation, field labels, phone layout
+- Protected pages, HTTPS, security headers, CSRF and broken links
 - Family area with a real test account: pages, menu, permissions, logout
+- Child area with a real test account: lessons, unpaid courses, permissions
 - Teacher, daycare staff and support roles with real test accounts: own records and permissions
 
 ## Design
@@ -29,7 +30,7 @@ pages/         page objects
 tests/         tests
 utils/         configuration, write guard and login sessions
 test_data/     test data
-docs/          test plan and bug report
+docs/          test plan, requirements coverage and bug report
 conftest.py    shared fixtures and report setup
 ```
 
@@ -54,7 +55,7 @@ pytest --headed --slowmo 500    # watch the browser
 pytest --browser firefox        # after: playwright install firefox
 ```
 
-The tests after login are read-only and use real test accounts. A role is skipped unless its login is set: `MYEKIDS_USER` and `MYEKIDS_PASSWORD` for the family, and the same names with `TEACHER`, `STAFF` or `SUPPORT`, for example `MYEKIDS_TEACHER_USER`.
+The tests after login are read-only and use real test accounts. A role is skipped unless its login is set: `MYEKIDS_USER` and `MYEKIDS_PASSWORD` for the family, and the same names with `CHILD`, `TEACHER`, `STAFF` or `SUPPORT`, for example `MYEKIDS_TEACHER_USER`.
 
 ```bash
 pytest -m live --tracing=off --screenshot=off

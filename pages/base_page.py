@@ -1,4 +1,4 @@
-from playwright.sync_api import Locator, Page, Response
+from playwright.sync_api import APIResponse, Locator, Page, Response
 
 
 class BasePage:
@@ -13,6 +13,10 @@ class BasePage:
     def open(self, path: str | None = None) -> Response | None:
         target = self.path if path is None else path
         return self.page.goto(f"{self.base_url}{target}", wait_until="domcontentloaded")
+
+    def get(self, path: str) -> APIResponse:
+        """Read a page or file with the current session, without showing it."""
+        return self.page.request.get(f"{self.base_url}{path}")
 
     @staticmethod
     def is_valid(field: Locator) -> bool:
