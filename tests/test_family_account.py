@@ -9,12 +9,11 @@ import os
 import re
 
 import pytest
-from playwright.sync_api import Browser, Page, expect
+from playwright.sync_api import expect
 
 from pages.family_page import AddLearnerPage, FamilyPage
-from pages.login_page import LoginPage
-from utils.config import BASE_URL, DEFAULT_TIMEOUT_MS
-from utils.safety import allow_only_sign_in
+from utils.config import BASE_URL
+from utils.live_session import new_page, saved_session, sign_in
 
 USER = os.getenv("MYEKIDS_USER", "")
 PASSWORD = os.getenv("MYEKIDS_PASSWORD", "")
@@ -41,32 +40,9 @@ FAMILY_PAGES = {
 }
 
 
-def new_page(browser: Browser, state: dict | None = None) -> Page:
-    context = browser.new_context(
-        storage_state=state, viewport={"width": 1366, "height": 768}, locale="en-US"
-    )
-    context.set_default_timeout(DEFAULT_TIMEOUT_MS)
-    allow_only_sign_in(context)
-    return context.new_page()
-
-
-def sign_in(page: Page) -> None:
-    login = LoginPage(page, BASE_URL)
-    login.open("/login/?next=/family/")
-    login.username.fill(USER)
-    login.password.fill(PASSWORD)
-    login.submit.click()
-    expect(page).to_have_url(re.compile(r"/family/$"))
-
-
 @pytest.fixture(scope="module")
 def session_state(browser):
-    """Sign in once and reuse the session, so a run needs only two logins."""
-    page = new_page(browser)
-    sign_in(page)
-    state = page.context.storage_state()
-    page.context.close()
-    return state
+    return saved_session(browser, USER, PASSWORD, "/family/")
 
 
 @pytest.fixture
@@ -129,7 +105,7 @@ def test_add_learner_rejects_negative_age(family):
 
 def test_logout_ends_the_session(browser):
     page = new_page(browser)
-    sign_in(page)
+    sign_in(page, USER, PASSWORD, "/family/")
     family = FamilyPage(page, BASE_URL)
     family.logout_button.click()
     expect(family.logout_button).to_be_hidden()
