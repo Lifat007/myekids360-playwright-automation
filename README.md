@@ -4,7 +4,7 @@
 
 UI and HTTP tests for [myekids360.com](https://www.myekids360.com/), written in **Python** with **Playwright** and **pytest**.
 
-101 test cases, 7 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
+115 test cases, 7 of which document an open defect. See the [test plan](docs/TEST_PLAN.md) and the [bug report](docs/BUG_REPORT.md).
 
 ## What is tested
 
@@ -14,6 +14,7 @@ UI and HTTP tests for [myekids360.com](https://www.myekids360.com/), written in 
 - Login and trial form validation
 - Protected pages, security headers and broken links
 - Family area with a real test account: pages, menu, permissions, logout
+- Teaching studio with a real test account: batch tools and role permissions
 
 ## Design
 
@@ -26,7 +27,7 @@ UI and HTTP tests for [myekids360.com](https://www.myekids360.com/), written in 
 ```
 pages/         page objects
 tests/         tests
-utils/         configuration and write guard
+utils/         configuration, write guard and login sessions
 test_data/     test data
 docs/          test plan and bug report
 conftest.py    shared fixtures and report setup
@@ -53,7 +54,7 @@ pytest --headed --slowmo 500    # watch the browser
 pytest --browser firefox        # after: playwright install firefox
 ```
 
-The family area tests are read-only and use a real test account. They run only when `MYEKIDS_USER` and `MYEKIDS_PASSWORD` are set:
+The tests after login are read-only and use real test accounts. They run only when the logins are set: `MYEKIDS_USER` and `MYEKIDS_PASSWORD` for the family, `MYEKIDS_TEACHER_USER` and `MYEKIDS_TEACHER_PASSWORD` for the teacher.
 
 ```bash
 pytest -m live --tracing=off --screenshot=off

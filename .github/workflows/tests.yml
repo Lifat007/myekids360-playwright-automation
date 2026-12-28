@@ -18,6 +18,8 @@ jobs:
     env:
       MYEKIDS_USER: ${{ secrets.MYEKIDS_USER }}
       MYEKIDS_PASSWORD: ${{ secrets.MYEKIDS_PASSWORD }}
+      MYEKIDS_TEACHER_USER: ${{ secrets.MYEKIDS_TEACHER_USER }}
+      MYEKIDS_TEACHER_PASSWORD: ${{ secrets.MYEKIDS_TEACHER_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +39,6 @@ jobs:
             reports/
             test-results/
       # Runs after the upload, so nothing from a real account is published.
-      - name: Run family account tests
+      - name: Run real account tests
         if: env.MYEKIDS_USER != ''
         run: pytest -m live --tracing=off --screenshot=off
