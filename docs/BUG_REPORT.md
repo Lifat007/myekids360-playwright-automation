@@ -1,6 +1,6 @@
 # Bug report
 
-Observed on 26 and 28 December 2026 on the live site. Severity is the tester's proposal. Every defect except MYK-08, MYK-09, MYK-11 and MYK-12 has an automated test marked `known_defect`.
+Observed on 26 and 28 December 2026 on the live site. Severity is the tester's proposal. Every defect except MYK-09, MYK-11 and MYK-12 has an automated test marked `known_defect`.
 
 | ID | Defect | Severity |
 |---|---|---|
@@ -11,11 +11,12 @@ Observed on 26 and 28 December 2026 on the live site. Severity is the tester's p
 | MYK-05 | Home, login, sign-up and trial pages share one title | Low |
 | MYK-06 | Order page shows "Sandbox checkout" to parents | Medium |
 | MYK-07 | "Learning now" counts courses that are not paid for | Low |
-| MYK-08 | An active course is missing from the family dashboard | Medium |
+| MYK-08 | An active course is missing from the family and child dashboards | Medium |
 | MYK-09 | A certificate can be issued before the course starts | High |
 | MYK-10 | Lead page title contains a broken character | Low |
 | MYK-11 | Daycare check-in is accepted outside opening hours | Medium |
 | MYK-12 | Admin menu shows wrong plural names | Low |
+| MYK-13 | Lessons show internal planning text to children | Low |
 
 ## MYK-01: Courses for parents are suggested to a 4-year-old
 
@@ -40,7 +41,7 @@ The value `abcxyz` passes browser validation. The form was not submitted.
 
 `/`, `/login/`, `/signup/` and `/trial/` have the same `<title>`, which makes tabs, bookmarks and search results hard to tell apart.
 
-MYK-06 to MYK-12 were found with dedicated test accounts and test children.
+MYK-06 to MYK-13 were found with dedicated test accounts and test children.
 
 ## MYK-06: Order page shows "Sandbox checkout" to parents
 
@@ -55,12 +56,12 @@ MYK-06 to MYK-12 were found with dedicated test accounts and test children.
 
 **Expected:** "Learning now" shows 1, because unpaid courses cannot be opened (403). **Actual:** it shows 3.
 
-## MYK-08: An active course is missing from the family dashboard
+## MYK-08: An active course is missing from the family and child dashboards
 
 1. Open the child's page in the Family hub. It lists "Coding for Kids · Level 1" as active, 8% completed.
-2. Open the family dashboard.
+2. Open the family dashboard, or the child's own dashboard.
 
-**Expected:** the same active courses. **Actual:** the dashboard does not list this course.
+**Expected:** the same active courses. **Actual:** neither dashboard lists this course.
 
 ## MYK-09: A certificate can be issued before the course starts
 
@@ -90,6 +91,13 @@ Found in existing records of the test child. No new check-in was made to reprodu
 
 **Expected:** "Children" and "Batches". **Actual:** "Childs" and "Batchs".
 
+## MYK-13: Lessons show internal planning text to children
+
+1. Sign in as a child and open a lesson of "Python & AI for Kids · Level 1".
+
+**Expected:** text written for the learner. **Actual:** the lesson is labelled "Proposed teacher-led plan" and includes notes for the teacher, such as "Age/readiness guidance".
+
 ## Open questions
 
 - The page "Support queue (staff)" opens for the teacher, daycare staff and support accounts. The requirement should say which roles may see it. Its content was not read.
+- A child account can open "Download my family records" and "Request correction or deletion". The requirement should say whether these belong to the guardian only. Neither was used.

@@ -2,7 +2,7 @@
 
 ## Scope
 
-Public pages and forms, and a read-only check of the family, teacher, daycare staff and support areas.
+Public pages and forms, and a read-only check of the family, child, teacher, daycare staff and support areas.
 
 | Area | Technique | File |
 |---|---|---|
@@ -11,6 +11,7 @@ Public pages and forms, and a read-only check of the family, teacher, daycare st
 | Login and trial form | Required fields, invalid input | `tests/test_forms.py` |
 | HTTP | Status codes, login redirects, headers, links | `tests/test_http.py` |
 | Family area | Page access, menu, permissions, form validation, logout | `tests/test_family_account.py` |
+| Child area | Page access, unpaid courses, permissions, form validation | `tests/test_student_account.py` |
 | Teaching studio | Batch tools, role permissions, form validation | `tests/test_teacher_account.py` |
 | Daycare staff and support | Own records, role permissions | `tests/test_staff_accounts.py` |
 
@@ -27,7 +28,7 @@ Done once on 28 December 2026. Pages were only opened: nothing was saved and no 
 
 ## Out of scope
 
-- The child account, automated admin tests, and saving data after login.
+- Automated admin tests, and saving data after login.
 - Payments, real enrollment and email delivery.
 - Load and penetration testing.
 
