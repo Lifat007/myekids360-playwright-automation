@@ -14,9 +14,20 @@ Public pages and forms, and a read-only check of the family, teacher, daycare st
 | Teaching studio | Batch tools, role permissions, form validation | `tests/test_teacher_account.py` |
 | Daycare staff and support | Own records, role permissions | `tests/test_staff_accounts.py` |
 
+## Manual check of the admin account
+
+Done once on 28 December 2026. Pages were only opened: nothing was saved and no records were read. The admin login is not stored in CI.
+
+| Check | Result |
+|---|---|
+| All 14 record lists in `/admin/` open | Pass |
+| Adding consent events, privacy requests, orders, payment attempts, refund requests or audit events by hand is blocked (403) | Pass |
+| Studio console, support queue, family review and privacy review open | Pass |
+| Teaching studio is closed to the admin (403) | Pass |
+
 ## Out of scope
 
-- Child and admin accounts, and saving data after login.
+- The child account, automated admin tests, and saving data after login.
 - Payments, real enrollment and email delivery.
 - Load and penetration testing.
 
