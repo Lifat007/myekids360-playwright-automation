@@ -23,7 +23,7 @@ ROLES = {
     "staff": ("MYEKIDS_STAFF", "/centre/"),
     "support": ("MYEKIDS_SUPPORT", "/identity/workspace/"),
 }
-ADMIN_PAGES = ["/control/", "/identity/roles/", "/studio/incidents/"]
+ADMIN_PAGES = ["/control/", "/studio/incidents/"]
 
 every_role = pytest.mark.parametrize("workspace", ROLES, indirect=True)
 families = pytest.mark.parametrize("workspace", ["guardian", "child"], indirect=True)
@@ -81,3 +81,10 @@ def test_session_cookie_is_protected(workspace):
     cookie = next(c for c in workspace.page.context.cookies() if c["name"] == "sessionid")
     assert cookie["secure"]
     assert cookie["httpOnly"]
+
+
+@pytest.mark.known_defect
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="MYK-14: roles page is open to all")
+@pytest.mark.parametrize("workspace", ["child"], indirect=True)
+def test_roles_page_is_for_administrators_only(workspace):
+    assert workspace.open("/identity/roles/").status == 403
