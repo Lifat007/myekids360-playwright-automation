@@ -1,6 +1,6 @@
 # Bug report
 
-Observed on 26 and 28 December 2026 on the live site. Severity is the tester's proposal. Every defect except MYK-08 has an automated test marked `known_defect`.
+Observed on 26 and 28 December 2026 on the live site. Severity is the tester's proposal. Every defect except MYK-08 and MYK-09 has an automated test marked `known_defect`.
 
 | ID | Defect | Severity |
 |---|---|---|
@@ -12,6 +12,7 @@ Observed on 26 and 28 December 2026 on the live site. Severity is the tester's p
 | MYK-06 | Order page shows "Sandbox checkout" to parents | Medium |
 | MYK-07 | "Learning now" counts courses that are not paid for | Low |
 | MYK-08 | An active course is missing from the family dashboard | Medium |
+| MYK-09 | A certificate can be issued before the course starts | High |
 
 ## MYK-01: Courses for parents are suggested to a 4-year-old
 
@@ -36,7 +37,7 @@ The value `abcxyz` passes browser validation. The form was not submitted.
 
 `/`, `/login/`, `/signup/` and `/trial/` have the same `<title>`, which makes tabs, bookmarks and search results hard to tell apart.
 
-MYK-06 to MYK-08 were found with a dedicated test account and test children.
+MYK-06 to MYK-09 were found with dedicated test accounts and test children.
 
 ## MYK-06: Order page shows "Sandbox checkout" to parents
 
@@ -57,3 +58,14 @@ MYK-06 to MYK-08 were found with a dedicated test account and test children.
 2. Open the family dashboard.
 
 **Expected:** the same active courses. **Actual:** the dashboard does not list this course.
+
+## MYK-09: A certificate can be issued before the course starts
+
+1. Sign in as a teacher and open "Grades & certificates" of the test batch. The batch starts on 9 January 2027.
+2. Look at the test learner on 28 December 2026.
+
+**Expected:** no certificate before the course is completed. **Actual:** the learner already has a grade A certificate that confirms the completed 12-week course, while the family hub shows the course as 8% completed.
+
+## Open question
+
+The menu of the teacher account contains "Support queue (staff)", and the page opens. The requirement should say whether teachers may see it. Its content was not read.
