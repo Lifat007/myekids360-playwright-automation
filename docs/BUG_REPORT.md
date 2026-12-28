@@ -13,6 +13,7 @@ Observed on 26 and 28 December 2026 on the live site. Severity is the tester's p
 | MYK-07 | "Learning now" counts courses that are not paid for | Low |
 | MYK-08 | An active course is missing from the family dashboard | Medium |
 | MYK-09 | A certificate can be issued before the course starts | High |
+| MYK-10 | Lead page title contains a broken character | Low |
 
 ## MYK-01: Courses for parents are suggested to a 4-year-old
 
@@ -37,7 +38,7 @@ The value `abcxyz` passes browser validation. The form was not submitted.
 
 `/`, `/login/`, `/signup/` and `/trial/` have the same `<title>`, which makes tabs, bookmarks and search results hard to tell apart.
 
-MYK-06 to MYK-09 were found with dedicated test accounts and test children.
+MYK-06 to MYK-10 were found with dedicated test accounts and test children.
 
 ## MYK-06: Order page shows "Sandbox checkout" to parents
 
@@ -66,6 +67,14 @@ MYK-06 to MYK-09 were found with dedicated test accounts and test children.
 
 **Expected:** no certificate before the course is completed. **Actual:** the learner already has a grade A certificate that confirms the completed 12-week course, while the family hub shows the course as 8% completed.
 
-## Open question
+## MYK-10: Lead page title contains a broken character
 
-The menu of the teacher account contains "Support queue (staff)", and the page opens. The requirement should say whether teachers may see it. Its content was not read.
+1. Sign in as support and open an assigned trial enquiry.
+
+**Expected:** "Trial enquiry · name". **Actual:** "Trial enquiry Â· name".
+**Likely cause:** the separator was saved or read with the wrong text encoding.
+
+## Open questions
+
+- The page "Support queue (staff)" opens for the teacher, daycare staff and support accounts. The requirement should say which roles may see it. Its content was not read.
+- The attendance history of the test child contains check-ins at 2:02 a.m. and 9:04 p.m., while the daycare is open from 8 a.m. to 2 p.m. The requirement should say whether check-in is allowed outside opening hours.
