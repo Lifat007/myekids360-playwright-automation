@@ -27,8 +27,8 @@ jobs:
       MYEKIDS_CHILD_USER: ${{ secrets.MYEKIDS_CHILD_USER }}
       MYEKIDS_CHILD_PASSWORD: ${{ secrets.MYEKIDS_CHILD_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -36,8 +36,8 @@ jobs:
       - run: playwright install --with-deps chromium
       - run: ruff check .
       - name: Run tests
-        run: pytest --reruns 1 --html=reports/tests.html --self-contained-html
-      - uses: actions/upload-artifact@v4
+        run: pytest --reruns 1 --maxfail=15 --html=reports/tests.html --self-contained-html
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: test-report
@@ -47,4 +47,4 @@ jobs:
       # Runs after the upload, so nothing from a real account is published.
       - name: Run real account tests
         if: ${{ !cancelled() && env.MYEKIDS_USER != '' }}
-        run: pytest -m live --tracing=off --screenshot=off
+        run: pytest -m live --maxfail=15 --tracing=off --screenshot=off
