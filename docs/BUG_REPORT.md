@@ -75,7 +75,7 @@ The certificate is dated 9 December 2026, one month before the first class. No a
 
 **Expected:** a check-in outside opening hours is rejected. **Actual:** check-ins at 2:02 a.m. and 9:04 p.m. are recorded.
 Found in existing records of the test child. No new check-in was made to reproduce it.
-OPS-04 does not mention opening hours. The project owner confirmed that such a check-in is a defect.
+OPS-04 does not mention opening hours. The tester considers this a defect; the rule should be confirmed with the product team.
 
 ## MYK-12: Admin menu shows wrong plural names
 
