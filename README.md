@@ -4,7 +4,7 @@
 
 UI and HTTP tests for [myekids360.com](https://www.myekids360.com/), written in **Python** with **Playwright** and **pytest**.
 
-221 test cases, 9 of which document an open defect. See the [test plan](docs/TEST_PLAN.md), the [requirements coverage](docs/TRACEABILITY.md) and the [bug report](docs/BUG_REPORT.md).
+220 test cases, 8 of which document an open defect. See the [test plan](docs/TEST_PLAN.md), the [requirements coverage](docs/TRACEABILITY.md) and the [bug report](docs/BUG_REPORT.md).
 
 ## What is tested
 

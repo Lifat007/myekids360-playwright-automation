@@ -37,6 +37,7 @@ The link between requirements and tests is in [TRACEABILITY.md](TRACEABILITY.md)
 
 ## Known limits
 
+- The hosting sometimes shows a robot check to GitHub's servers. The run then stops at once and reports it. The check is not bypassed.
 - Forms are checked in the browser only. They are never submitted, so server-side validation is not covered.
 - Course names and texts come from the live site and can change.
 - Tests after login need real test accounts, because the site renders its pages on the server. They run only when the logins are configured.

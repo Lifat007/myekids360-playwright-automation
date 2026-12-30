@@ -2,7 +2,7 @@
 
 Observed on 26 and 28 December 2026 on the live site, in English, with Chromium. IDs such as `FAM-01` refer to the project's software requirements, version 1.0. Severity follows the scale in the same document: Critical, Major, Minor, Trivial.
 
-Every defect except MYK-09, MYK-11 and MYK-12 has an automated test marked `known_defect`. MYK-06 to MYK-14 were found with dedicated test accounts and test children.
+Every defect except MYK-09, MYK-11 and MYK-12 has an automated test marked `known_defect`. MYK-06 to MYK-13 were found with dedicated test accounts and test children.
 
 | ID | Defect | Requirement | Role | Severity |
 |---|---|---|---|---|
@@ -17,7 +17,6 @@ Every defect except MYK-09, MYK-11 and MYK-12 has an automated test marked `know
 | MYK-11 | Daycare check-in is accepted outside opening hours | OPS-04 | Daycare staff | Minor |
 | MYK-12 | Admin menu shows wrong plural names | ADM-02 | Administrator | Trivial |
 | MYK-13 | Lessons show internal planning text to children | LRN-02 | Child | Minor |
-| MYK-14 | The "Roles & permissions" page is open to every role | IDN-04 | All | Minor |
 
 ## MYK-01: Courses for parents are suggested to a 4-year-old
 
@@ -90,17 +89,11 @@ OPS-04 does not mention opening hours. The project owner confirmed that such a c
 
 **Expected:** text written for the learner. **Actual:** the lesson is labelled "Proposed teacher-led plan" and includes notes for the teacher, such as "Age/readiness guidance".
 
-## MYK-14: The "Roles & permissions" page is open to every role
-
-1. Sign in as a guardian, child, teacher, daycare staff or support.
-2. Open `/identity/roles/`.
-
-**Expected:** no access, because the page is for administrators only. **Actual:** the page opens (200).
-It only describes the roles. It shows no personal data and nothing can be changed there.
-
 ## Withdrawn
 
-MYK-03 (trial age 99) and MYK-04 (letters as a phone number) were reported because the browser accepts these values. PUB-09 asks for an error message after sending the form, so the browser alone does not prove a defect. The server's answer was not checked, because sending the form can create a real lead.
+- **MYK-03** (trial age 99): the browser accepts the value, but PUB-09 asks for an error message after sending the form. The manual test showed that message for ages 3 and 18.
+- **MYK-04** (letters as a phone number): the browser accepts the value. The server's answer was not checked, so this is not proven.
+- **MYK-14** (`/identity/roles/` opens for every role): other roles only see a description of the roles. The manual test showed that only the administrator gets the form to change them, as IDN-04 asks.
 
 ## Open questions
 

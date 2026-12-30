@@ -38,7 +38,7 @@ Which requirement of the MyeKids360 software requirements, version 1.0, is check
 | FAM-01 | Partly | Defects MYK-07 and MYK-08 |
 | FAM-03 | Partly | Browser checks of the form. It is not sent |
 | STU-01, STU-02 | Covered | `test_dashboard_greets_the_child`, `test_every_dashboard_link_opens`. Defect MYK-08 |
-| IDN-04 | Failed | Defect MYK-14 |
+| IDN-04 | Manual | Checked manually: only the administrator can change roles |
 | PRV-01 | Partly | `test_child_sees_all_six_choices`. No choice is changed |
 | PRV-04 | Partly | `test_guardian_actions_are_closed_to_the_child` |
 
